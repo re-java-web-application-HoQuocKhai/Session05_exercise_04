@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Món Ăn - Quản Trị</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #dee2e6;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #343a40;
+            color: #fff;
+        }
+        .out-of-stock {
+            color: red;
+            font-weight: bold;
+        }
+        .in-stock {
+            color: green;
+            font-weight: bold;
+        }
+        .empty-message {
+            text-align: center;
+            color: #856404;
+            background-color: #fff3cd;
+            padding: 15px;
+            border: 1px solid #ffeeba;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .alert-error {
+            text-align: center;
+            color: #721c24;
+            background-color: #f8d7da;
+            padding: 15px;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .alert-success {
+            text-align: center;
+            color: #155724;
+            background-color: #d4edda;
+            padding: 15px;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .btn-edit {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Thực Đơn Nhà Hàng (Quản Trị)</h2>
+
+        <!-- Thông báo lỗi (Từ bẫy dữ liệu) -->
+        <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+        
+        <!-- Thông báo thành công -->
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+
+        <!-- Bẫy dữ liệu: Kiểm tra nếu danh sách rỗng hoặc null -->
+        <th:block th:if="${dishes == null or #lists.isEmpty(dishes)}">
+            <div class="empty-message">
+                Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau
+            </div>
+        </th:block>
+
+        <!-- Hiển thị bảng nếu danh sách không rỗng -->
+        <th:block th:unless="${dishes == null or #lists.isEmpty(dishes)}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Món Ăn</th>
+                        <th>Giá (VNĐ)</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="dish : ${dishes}">
+                        <td th:text="${dish.id}">1</td>
+                        <td th:text="${dish.name}" th:class="${!dish.available} ? 'out-of-stock' : ''">Tên món</td>
+                        <td th:text="${#numbers.formatDecimal(dish.price, 0, 'COMMA', 0, 'POINT')}">100,000</td>
+                        
+                        <!-- Sử dụng th:if / th:unless để xử lý trạng thái -->
+                        <td>
+                            <span th:if="${dish.available}" class="in-stock">Còn hàng</span>
+                            <span th:unless="${dish.available}" class="out-of-stock">Hết hàng</span>
+                        </td>
+                        
+                        <!-- Cột Hành Động: Sử dụng Literal Substitution expressions -->
+                        <td>
+                            <a class="btn-edit" th:href="@{|/bai3/edit/${dish.id}|}">Chỉnh sửa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </th:block>
+    </div>
+</body>
+</html>

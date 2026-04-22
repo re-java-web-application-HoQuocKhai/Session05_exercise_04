@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh Sửa Món Ăn</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-container input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .btn-cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Chỉnh Sửa Món Ăn</h2>
+        
+        <!-- Sử dụng th:object để nhận đối tượng món ăn từ Controller -->
+        <form th:action="@{/bai3/edit}" th:object="${dish}" method="post">
+            
+            <!-- Trường ẩn lưu ID món ăn -->
+            <input type="hidden" th:field="*{id}" />
+            
+            <div class="form-group">
+                <label for="name">Tên Món Ăn</label>
+                <!-- th:field binding vào thuộc tính name của object dish -->
+                <input type="text" id="name" th:field="*{name}" class="form-control" required/>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Giá (VNĐ)</label>
+                <!-- th:field binding vào thuộc tính price của object dish -->
+                <input type="number" id="price" th:field="*{price}" class="form-control" min="0" required/>
+            </div>
+            
+            <div class="form-group checkbox-container">
+                <!-- th:field binding vào thuộc tính available của object dish -->
+                <input type="checkbox" id="available" th:field="*{available}" />
+                <label for="available" style="margin-bottom: 0;">Còn Hàng</label>
+            </div>
+            
+            <button type="submit" class="btn-submit">Lưu Thay Đổi</button>
+            <a th:href="@{/bai3/list}" class="btn-cancel">Hủy Bỏ / Trở về Danh sách</a>
+        </form>
+    </div>
+</body>
+</html>
